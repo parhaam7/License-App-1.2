@@ -1,0 +1,84 @@
+/* Minimal secret-code + approval flow */
+.cc6{ display: flex; gap: 8px; justify-content: center; margin: 4px 0; }
+.cc6 i{ font-style: normal; width: 46px; height: 58px; border-radius: 15px; display: grid; place-items: center; font: 600 25px/1 var(--font-mono); color: var(--c-text); background: var(--c-surface-2); box-shadow: inset 0 0 0 1px var(--c-line); transition: background-color .3s, box-shadow .3s, transform .4s var(--spring); }
+.cc6 i.on{ animation: ccIn .45s var(--spring) both; } .cc6.is-hidden i.on{ color: var(--c-text-3); font-size: 20px; }
+@keyframes ccIn{ from{ transform: scale(.85); opacity: .4; } }
+.cc-tools{ display: flex; justify-content: center; gap: 4px; margin: 6px 0 2px; } .cc-tools .btn--icon{ --h: 38px; width: 38px; }
+.cc-in{ width: 100%; max-width: 330px; margin: 6px auto 0; display: block; text-align: center; letter-spacing: .5em; font: 600 24px var(--font-mono); height: 58px; border-radius: 15px; background: var(--c-surface-2); box-shadow: inset 0 0 0 1px var(--c-line); padding-inline-start: .5em; transition: box-shadow .3s; }
+.cc-in:focus{ outline: none; box-shadow: inset 0 0 0 2px var(--c-accent); } .cc-in.is-bad{ box-shadow: inset 0 0 0 1.5px var(--c-bad); } .cc-in.is-ok{ box-shadow: inset 0 0 0 1.5px var(--c-ok); }
+.afp{ display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 12.5px; color: var(--c-text-2); }
+.afp-bar{ display: flex; gap: 5px; flex: none; } .afp-bar i{ width: 26px; height: 4px; border-radius: 4px; background: var(--c-surface-3); transition: background-color .4s; } .afp-bar i.on{ background: var(--c-accent); }
+.af-b .afcap{ text-align: center; color: var(--c-text-2); font-size: 13px; margin: 10px 0 0; min-height: 20px; }
+.af-b .seg2{ display: flex; width: max-content; margin: 14px auto 8px; }
+.afhead{ text-align: center; } .afhead h2{ margin-bottom: 4px; } .afhead .mono{ font-weight: 600; }
+.afnote{ margin-top: 14px; font-size: 12.5px; color: var(--c-text-2); } .afnote summary{ cursor: pointer; text-align: center; list-style: none; color: var(--c-accent-text); font-weight: 500; } .afnote summary::-webkit-details-marker{ display: none; } .afnote p{ margin-top: 8px; line-height: 1.9; }
+.aflist{ list-style: none; margin: 14px 0 0; padding: 0; border-radius: 16px; background: var(--c-surface-2); overflow: hidden; max-height: 232px; overflow-y: auto; }
+.aflist li{ display: flex; align-items: center; gap: 12px; padding: 11px 16px; font-size: 13px; } .aflist li + li{ box-shadow: 0 -1px 0 var(--c-line); } .aflist li span:nth-child(2){ flex: 1; color: var(--c-text-2); }
+.afsum{ grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.sec .cc6 i{ width: 38px; height: 48px; font-size: 21px; border-radius: 12px; } .sec .cc-tools{ margin-top: 8px; }
+.sec .sec-n{ text-align: center; margin-top: 6px; }
+@media (max-width: 420px){ .cc6 i{ width: 40px; height: 52px; } .cc6{ gap: 6px; } }
+
+/* icon-only glass capsule */
+.capsule{ position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 1px; padding: 2px; border-radius: 999px; background: var(--g-fill); box-shadow: var(--g-rim), var(--g-shadow-sm); -webkit-backdrop-filter: blur(var(--g-blur-sm, 12px)) saturate(170%); backdrop-filter: blur(var(--g-blur-sm, 12px)) saturate(170%); vertical-align: middle; }
+.capsule .cap-b{ --h: 32px; width: 32px; border-radius: 50%; color: var(--c-text-2); transition: color .2s, background-color .25s, box-shadow .3s, transform .4s var(--spring); }
+.capsule .cap-b svg{ width: 17px; height: 17px; }
+.capsule .cap-b:hover{ color: var(--c-text); transform: none; } .capsule .cap-b:active{ transform: scale(.9); }
+.capsule .cap-b + .cap-b{ position: relative; } 
+.capsule .cap-b.is-accent{ color: var(--c-accent-text); } .capsule .cap-b.is-danger{ color: var(--c-bad); }
+.capsule .cap-b.is-flag, .capsule .cap-b[aria-pressed="true"]{ color: var(--c-warn); } .capsule .cap-b[aria-pressed="true"] svg{ fill: currentColor; }
+.capsule .cap-b[aria-checked="true"]{ color: var(--c-text); background: var(--g-fill-hi); box-shadow: var(--g-rim), 0 2px 6px rgba(0,0,0,.18); }
+.capsule--lg .cap-b{ --h: 36px; width: 36px; }
+td.col-act .capsule, .col-act .capsule{ margin-inline-start: auto; }
+.cu-tools .fb-end{ margin-inline-start: auto; display: inline-flex; align-items: center; gap: 12px; }
+.fb-note{ font-size: 12px; color: var(--c-text-3); white-space: nowrap; }
+.rq-sync{ flex-wrap: nowrap; white-space: nowrap; gap: 10px; }
+.cu-table td .capsule{ vertical-align: middle; }
+.dt-actions .capsule{ align-self: center; }
+.cu-tools .fb-cap{ margin-inline-end: 2px; }
+.wz-bar-l .capsule .cap-b{ --h: 38px; width: 38px; }
+
+/* list toolbar: search · filter · extras capsule, primary action, trailing slot */
+.cu-tools .tb{ display: flex; align-items: center; gap: 12px; flex: 1 1 100%; min-width: 0; flex-wrap: wrap; }
+.tb.tb-in{ animation: tbIn .38s var(--ease-out) both; } @keyframes tbIn{ from{ opacity: 0; transform: scale(.98); } }
+.tb .fb-end{ margin-inline-start: auto; display: inline-flex; align-items: center; gap: 12px; }
+.tb-primary:empty, .tb .fb-end:empty{ display: none; }
+.tb-primary .btn{ --h: 40px; }
+.tb.is-search{ flex-wrap: nowrap; }
+.tb-search{ flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 40px; padding-inline: 14px 5px; border-radius: 999px; background: var(--g-fill); box-shadow: var(--g-rim); animation: tbIn .38s var(--ease-out) both; }
+.tb-search > svg{ width: 17px; height: 17px; color: var(--c-text-3); flex: none; }
+.tb-search input{ flex: 1; min-width: 0; height: 100%; background: transparent; border: 0; outline: 0; box-shadow: none; font: inherit; color: var(--c-text); }
+.tb-search:focus-within{ box-shadow: var(--g-rim), 0 0 0 2px var(--c-accent-line); }
+.tb-search .btn--icon{ --h: 30px; width: 30px; }
+.tab-bar-end{ margin-inline-start: auto; }
+.tabs.tabs--pill{ border-radius: 999px; }
+.rq .cu-table td:nth-child(n+4){ white-space: nowrap; }
+
+/* v7: every control above a table shares one height (40px) */
+.cu-tools .tb{ --tbh: 40px; }
+.tb .capsule{ height: var(--tbh); padding: 2px; box-sizing: border-box; align-items: center; }
+.tb .capsule .cap-b{ --h: 36px; width: 36px; height: 36px; }
+.tb .btn--primary, .tb-primary .btn{ --h: var(--tbh); height: var(--tbh); }
+.tb .tabs{ height: var(--tbh); padding: 3px; box-sizing: border-box; align-items: center; }
+.tb .tab{ height: 34px; padding-inline: 16px; }
+.tb-search{ height: var(--tbh); flex: 0 1 340px; max-width: 340px; }
+.tb.is-search{ justify-content: flex-start; }
+.capsule.act-cta{ min-width: 0; margin-inline-start: auto; } .capsule.act-cta .cap-b{ display: inline-flex; align-items: center; justify-content: center; }
+
+/* v8: icon-only controls glow — they never get a filled circle (hover, press, focus, open, toggled) */
+.cap-group .btn, .btn--icon:not(.btn--primary):not(.btn--danger), .cap-b{ transition: color .2s, filter .3s var(--ease-out), transform .4s var(--spring), opacity .2s; }
+.cap-group .btn:is(:hover, :focus-visible, :active, [aria-expanded="true"]),
+.btn--icon:not(.btn--primary):not(.btn--danger):is(:hover, :focus-visible, :active, [aria-expanded="true"]),
+.cap-b:not([aria-checked="true"]):is(:hover, :focus-visible, :active, [aria-expanded="true"], [aria-pressed="true"], .is-on){
+  background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transform: none; color: var(--c-text);
+}
+.cap-group .btn:is(:hover, :focus-visible, :active, [aria-expanded="true"])::before, .cap-group .btn:is(:hover, :focus-visible, :active, [aria-expanded="true"])::after,
+.btn--icon:not(.btn--primary):not(.btn--danger):is(:hover, :focus-visible, :active, [aria-expanded="true"])::before, .btn--icon:not(.btn--primary):not(.btn--danger):is(:hover, :focus-visible, :active, [aria-expanded="true"])::after,
+.cap-b:not([aria-checked="true"]):is(:hover, :focus-visible, :active, [aria-expanded="true"])::before, .cap-b:not([aria-checked="true"]):is(:hover, :focus-visible, :active, [aria-expanded="true"])::after{ opacity: 0; }
+.cap-group .btn:is(:hover, :focus-visible, :active, [aria-expanded="true"]) svg,
+.btn--icon:not(.btn--primary):not(.btn--danger):is(:hover, :focus-visible, :active, [aria-expanded="true"]) svg,
+.cap-b:not([aria-checked="true"]):is(:hover, :focus-visible, :active, [aria-expanded="true"], [aria-pressed="true"]) svg{ filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 11px color-mix(in srgb, currentColor 65%, transparent)); }
+.cap-group .btn:active svg, .cap-b:active svg{ transform: scale(.9); }
+.cap-group .btn svg, .cap-b svg{ transition: filter .3s var(--ease-out), transform .4s var(--spring); }
+.fb-btn.is-on{ background: transparent; color: var(--c-accent-text); } .fb-btn.is-on svg{ filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 70%, transparent)); }
+.capsule .cap-b.is-flag, .capsule .cap-b[aria-pressed="true"]{ background: transparent; }

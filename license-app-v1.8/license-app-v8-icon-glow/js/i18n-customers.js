@@ -1,0 +1,70 @@
+/* Section 2 strings (Customers, shared dialogs/pagination) */
+(function(){
+'use strict';
+const T = (k, fa, en) => { LA.dict.fa[k] = fa; LA.dict.en[k] = en; };
+T('cu.title', 'مشتریان', 'Customers');
+T('cu.desc', 'شرکت‌ها، سازمان‌ها و افرادی که مجوز دریافت می‌کنند.', 'Companies, organizations and individuals that receive licenses.');
+T('cu.create', 'ایجاد مشتری', 'Create customer');
+T('q.all', 'همه', 'All'); T('q.none', 'بدون تخصیص', 'No allocation'); T('q.multi', 'چند تخصیص', 'Multiple allocations');
+T('q.draft', 'پیش‌نویس', 'Draft'); T('q.pending', 'منتظر تأیید مدیر', 'Awaiting manager approval'); T('q.changes', 'نیازمند اصلاح', 'Changes requested');
+T('cu.search', 'جست‌وجوی نام یا فرد رابط', 'Search name or contact person');
+T('cu.search.clear', 'پاک‌کردن جست‌وجو', 'Clear search');
+T('f.type', 'نوع مشتری', 'Customer type'); T('f.product', 'محصول', 'Product'); T('f.status', 'وضعیت تخصیص', 'Allocation status'); T('f.mod', 'آخرین تغییر', 'Last modified');
+T('f.all', 'همه', 'All'); T('f.alltime', 'همه زمان‌ها', 'All time');
+T('f.mod.1', '۲۴ ساعت گذشته', 'Last 24 hours'); T('f.mod.7', '۷ روز گذشته', 'Last 7 days'); T('f.mod.30', '۳۰ روز گذشته', 'Last 30 days');
+T('f.save', 'ذخیره فیلتر', 'Save filter'); T('f.saved', 'فیلتر ذخیره شد', 'Filter saved'); T('f.saved.rm', 'فیلتر ذخیره‌شده حذف شد', 'Saved filter removed'); T('f.saved.exists', 'این فیلتر قبلاً ذخیره شده است', 'This filter is already saved'); T('f.saved.none', 'فیلتری برای ذخیره وجود ندارد', 'There is no filter to save');
+T('f.active', 'فیلترهای فعال:', 'Active filters:'); T('f.clear', 'پاک‌کردن همه', 'Clear all'); T('f.clear.long', 'پاک‌کردن همه فیلترها', 'Clear all filters'); T('f.remove', 'حذف فیلتر {x}', 'Remove filter {x}');
+T('f.filters', 'فیلترها', 'Filters'); T('f.show', 'نمایش {n} مشتری', 'Show {n} customers'); T('f.product.sheet', 'محصول تخصیص‌یافته', 'Assigned product');
+T('th.name', 'نام', 'Name'); T('th.type', 'نوع مشتری', 'Customer type'); T('th.contact', 'فرد رابط', 'Contact person'); T('th.allocs', 'تخصیص‌ها', 'Allocations'); T('th.devices', 'دستگاه‌ها', 'Devices'); T('th.status', 'وضعیت تخصیص', 'Allocation status'); T('th.mod', 'آخرین تغییر', 'Last modified'); T('th.action', 'اکشن', 'Action');
+T('cu.view', 'مشاهده', 'View'); T('cu.allocN', '{n} تخصیص', '{n} allocation'); T('cu.allocNs', '{n} تخصیص', '{n} allocations');
+T('cu.caption', 'فهرست مشتریان، {n} مشتری، مرتب‌شده بر اساس {s}', 'Customer list, {n} customers, sorted by {s}');
+T('cu.empty.t', 'هنوز مشتری‌ای ثبت نشده است.', 'No customers have been registered yet.'); T('cu.empty.d', 'برای تخصیص مجوز، ابتدا مشتری را با نام و نوع مشتری ثبت کنید؛ راه‌های تماس اختیاری‌اند.', 'To allocate a license, first register the customer with a name and type; contact details are optional.');
+T('cu.nores.t', 'با این فیلتر نتیجه‌ای پیدا نشد.', 'No results match these filters.'); T('cu.nores.d', '{n} فیلتر فعال است. یکی را حذف کنید یا همه را پاک کنید.', '{n} filters are active. Remove one or clear them all.');
+T('cu.nores.q', 'نتیجه‌ای برای «{q}» پیدا نشد.', 'No results for “{q}”.');
+T('cu.count', '{n} مشتری', '{n} customers'); T('cu.showing', 'نمایش {a} از {b} مشتری', 'Showing {a} of {b} customers'); T('cu.more', 'نمایش {n} مورد بعدی', 'Show next {n}');
+T('cu.noproduct', 'هنوز محصولی تخصیص نیافته است', 'No product allocated yet'); T('cu.nodevice', 'دستگاه هنوز تعریف نشده', 'No device defined yet');
+T('cu.sort.mod', 'آخرین تغییر', 'last modified'); T('cu.sort.name', 'نام', 'name'); T('cu.sort', 'مرتب‌سازی', 'Sort');
+T('cu.created', 'مشتری «{n}» ایجاد شد', 'Customer “{n}” was created'); T('cu.updated', 'تغییرات ذخیره شد', 'Changes saved'); T('cu.notfound', 'این مشتری پیدا نشد.', 'This customer could not be found.');
+
+/* form */
+T('fm.create', 'ایجاد مشتری', 'Create customer'); T('fm.edit', 'ویرایش مشتری', 'Edit customer');
+T('fm.hint', 'فیلدهای اختیاری با «(اختیاری)» مشخص شده‌اند. فقط نام و نوع مشتری لازم است؛ همه راه‌های تماس اختیاری‌اند.', 'Optional fields are marked “(optional)”. Only the name and customer type are required; all contact details are optional.');
+T('fm.editnote', 'ویرایش اطلاعات مشتری روی {n} تخصیص این مشتری و دستگاه‌های آن‌ها اثری ندارد. تغییر هر تخصیص فقط از صفحه همان تخصیص انجام می‌شود.', 'Editing customer information does not affect this customer’s {n} allocations or their devices. Each allocation is changed only from its own page.');
+T('fm.info', 'اطلاعات مشتری', 'Customer information'); T('fm.contact', 'راه‌های تماس', 'Contact details'); T('fm.addr', 'آدرس و یادداشت', 'Address and notes');
+T('fm.name', 'نام شرکت، سازمان یا فرد', 'Company, organization or person name'); T('fm.type', 'نوع مشتری', 'Customer type');
+T('fm.cname', 'نام رابط (اختیاری)', 'Contact name (optional)'); T('fm.email', 'ایمیل (اختیاری)', 'Email (optional)'); T('fm.phone', 'تلفن (اختیاری)', 'Phone (optional)');
+T('fm.contact.help', 'ایمیل و تلفن اجباری نیستند؛ اگر وارد شوند فقط قالبشان بررسی می‌شود. ارقام فارسی و لاتین پذیرفته و به قالب استاندارد تبدیل می‌شوند.', 'Email and phone are not required; if entered, only their format is checked. Persian and Latin digits are accepted and converted to the standard format.');
+T('fm.address', 'آدرس (اختیاری)', 'Address (optional)'); T('fm.notes', 'یادداشت (اختیاری)', 'Notes (optional)'); T('fm.notes.help', 'فقط برای استفاده داخلی؛ حداکثر ۵۰۰ نویسه', 'Internal use only; up to 500 characters');
+T('fm.save', 'ذخیره', 'Save'); T('fm.save.alloc', 'ذخیره و ایجاد تخصیص', 'Save and create allocation'); T('fm.save.edit', 'ذخیره تغییرات', 'Save changes'); T('fm.cancel', 'انصراف', 'Cancel'); T('fm.saving', 'در حال ذخیره…', 'Saving…');
+T('fm.err.req', 'این فیلد اجباری است.', 'This field is required.'); T('fm.err.email', 'قالب ایمیل نادرست است. نمونه: name@example.local', 'The email format is incorrect. Example: name@example.local');
+T('fm.err.phone', 'شماره کامل نیست. نمونه: 021-88001234 یا 0912-345-6789', 'The number is incomplete. Example: 021-88001234 or 0912-345-6789');
+T('fm.sum', '{n} مورد نیاز به اصلاح دارد', '{n} items need correction'); T('fm.sum.name', 'نام', 'Name'); T('fm.sum.email', 'ایمیل', 'Email'); T('fm.sum.phone', 'تلفن', 'Phone');
+T('fm.sum.e.req', 'این فیلد اجباری است.', 'This field is required.'); T('fm.sum.e.email', 'قالب ایمیل نادرست است.', 'The email format is incorrect.'); T('fm.sum.e.phone', 'شماره کامل نیست.', 'The number is incomplete.');
+T('fm.count', '{n} از ۵۰۰', '{n} of 500');
+T('dlg.unsaved', 'تغییرات ذخیره نشده‌اند', 'Changes have not been saved');
+T('dlg.unsaved.d1', '{n} فیلد تغییر کرده است: {f}. اگر بدون ذخیره خارج شوید، این تغییر از بین می‌رود.', '{n} field changed: {f}. If you leave without saving, this change will be lost.');
+T('dlg.unsaved.dn', '{n} فیلد تغییر کرده است: {f}. اگر بدون ذخیره خارج شوید، این تغییرها از بین می‌روند.', '{n} fields changed: {f}. If you leave without saving, these changes will be lost.');
+T('dlg.saveleave', 'ذخیره و خروج', 'Save and leave'); T('dlg.leave', 'خروج بدون ذخیره', 'Leave without saving'); T('dlg.stay', 'بازگشت', 'Go back');
+
+/* detail */
+T('dt.tab.info', 'اطلاعات عمومی', 'General information'); T('dt.tab.allocs', 'تخصیص‌ها', 'Allocations'); T('dt.tab.devices', 'دستگاه‌ها', 'Devices'); T('dt.tab.activity', 'فعالیت‌ها', 'Activity');
+T('dt.edit', 'ویرایش اطلاعات', 'Edit information'); T('dt.createAlloc', 'ایجاد تخصیص', 'Create allocation');
+T('dt.sum', '{a} تخصیص · {d} دستگاه', '{a} allocations · {d} devices'); T('dt.sum.trial', '{m} اصلی · {t} آزمایشی · {d} دستگاه', '{m} main · {t} trial · {d} devices');
+T('dt.mod', 'آخرین تغییر: {x}', 'Last modified: {x}'); T('dt.none', 'بدون تخصیص', 'No allocation');
+T('dt.l.name', 'نام', 'Name'); T('dt.l.type', 'نوع مشتری', 'Customer type'); T('dt.l.contact', 'نام رابط', 'Contact name'); T('dt.l.phone', 'تلفن', 'Phone'); T('dt.l.email', 'ایمیل', 'Email'); T('dt.l.address', 'آدرس', 'Address'); T('dt.l.created', 'ایجاد', 'Created'); T('dt.l.notes', 'یادداشت', 'Notes');
+T('dt.unset', 'ثبت نشده', 'Not provided');
+T('dt.allocs.t', 'تخصیص‌های این مشتری', 'This customer’s allocations'); T('dt.allocs.d', 'برای هر «محصول + نسخه» فقط یک تخصیص اصلی؛ برای نسخه یا محصول دیگر، تخصیص جدید بسازید.', 'Only one main allocation per “product + version”; create a new allocation for another version or product.');
+T('dt.allocs.of', 'تخصیص‌های {n}', 'Allocations of {n}');
+T('dt.th.id', 'شناسه', 'ID'); T('dt.th.pv', 'محصول و نسخه', 'Product and version'); T('dt.th.kind', 'نوع', 'Type'); T('dt.th.status', 'وضعیت', 'Status'); T('dt.th.dev', 'دستگاه‌ها', 'Devices'); T('dt.th.valid', 'بازه اعتبار پیش‌فرض', 'Default validity period');
+T('dt.kind.main', 'اصلی', 'Main'); T('dt.kind.trial', 'آزمایشی', 'Trial');
+T('dt.devs', '{a} از {b} دستگاه فعال', '{a} of {b} devices active'); T('dt.devs.none', 'دستگاهی تعریف نشده', 'No devices defined'); T('dt.devs.n', '{n} دستگاه', '{n} devices'); T('dt.range', '{a} تا {b}', '{a} to {b}');
+T('dt.page', '{a}–{b} از {c}', '{a}–{b} of {c}');
+T('dt.sumdev', 'وضعیت دستگاه‌ها در همه تخصیص‌ها', 'Device status across all allocations');
+T('dt.note.mk', 'افزودن دستگاه و پیگیری نصب از صفحه هر تخصیص انجام می‌شود؛ جزئیات درخواست‌های نصب در این نقش نمایش داده نمی‌شود.', 'Adding devices and following installs are done from each allocation’s page; install request details are not shown for this role.');
+T('dt.note.ops', 'افزودن دستگاه از صفحه هر تخصیص انجام می‌شود؛ جزئیات هر نصب در صف نصب است.', 'Adding devices is done from each allocation’s page; install details are in the Install queue.');
+T('dt.queued', 'تخصیص اصلی {a} برای همان محصول و نسخه ارسال شده و تا پایان آزمایشی {b} ({c}) «در صف» است؛ مدیر پس از آن می‌تواند تأییدش کند.', 'Main allocation {a} was submitted for the same product and version and is “queued” until trial {b} ends ({c}); the manager can approve it after that.');
+T('dt.none.t', 'این مشتری هنوز تخصیص ندارد.', 'This customer has no allocation yet.'); T('dt.none.d', 'مشتری می‌تواند برای محصولات یا نسخه‌های مختلف تخصیص داشته باشد؛ نسخه محصول، قابلیت‌ها و دستگاه‌ها در wizard تعیین می‌شوند.', 'A customer can have allocations for different products or versions; the product version, features and devices are chosen in the wizard.');
+T('dt.dev.none', 'هنوز دستگاهی برای این مشتری تعریف نشده است.', 'No device has been defined for this customer yet.'); T('dt.dev.n', 'دستگاه {n}', 'Device {n}'); T('dt.dev.noid', 'شناسه هنوز گزارش نشده', 'ID not reported yet');
+T('dt.act.none', 'فعالیتی ثبت نشده است.', 'No activity recorded.');
+T('dt.back', 'بازگشت به مشتریان', 'Back to customers');
+})();
